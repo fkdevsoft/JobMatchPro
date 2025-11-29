@@ -1,0 +1,33 @@
+<div class="cv-match-container">
+  <h2 class="mb-4">CV Match</h2>
+
+  <div class="upload-section mb-4">
+    <label for="cvFileInput" class="form-label">Upload CV File (PDF/DOC)</label>
+    <input 
+      type="file" 
+      class="form-control" 
+      id="cvFileInput" 
+      (change)="onFileSelected($event)"
+      accept=".pdf,.doc,.docx">
+    <div *ngIf="fileName" class="form-text mt-2">
+      Selected: {{ fileName }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-2" role="alert">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div class="button-section mb-3">
+    <button type="button" class="btn btn-primary me-2" (click)="onSearch()">
+      Search
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+
+  <div *ngIf="showSearchResult" class="alert alert-success mt-3" role="alert">
+    Search completed
+  </div>
+</div>
+
